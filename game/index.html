@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Midnight Aquarium — Spot the Difference</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #04101d; color: #eef4f7; font-family: Georgia, 'Times New Roman', serif; overflow: hidden; }
+  html { overflow: hidden; }
+  #app { width: 1280px; margin: 0 auto; }
+  #hud { display: flex; align-items: center; gap: 8px; padding: 8px 10px; background: #0a1f33; border-bottom: 2px solid #d8c49a; }
+  #hud-title { font-size: 20px; font-weight: bold; color: #ffd166; white-space: nowrap; }
+  #hud-chapter { font-size: 14px; color: #a8d0e6; white-space: nowrap; }
+  #hud-progress { display: flex; gap: 2px; }
+  .pip { color: #33506b; font-size: 12px; }
+  .pip-now { color: #ffd166; }
+  .pip-done { color: #5ec8a0; }
+  #hud-counter { font-size: 17px; font-weight: bold; color: #ffd166; white-space: nowrap; }
+  #hud-score { font-size: 15px; color: #eef4f7; white-space: nowrap; }
+  #hud-timer { flex: 1; min-width: 100px; }
+  #hud-timer-bar { height: 12px; background: #12324a; border-radius: 6px; overflow: hidden; }
+  #hud-timer-fill { height: 100%; width: 100%; background: #ffd166; }
+  #hud-timer-text { font-size: 14px; text-align: right; color: #ffd166; }
+  .hud-btn { font-family: Georgia, serif; font-size: 14px; font-weight: bold; color: #1c2733; background: #ffd166; border: none; border-radius: 8px; padding: 7px 10px; cursor: pointer; white-space: nowrap; }
+  .hud-btn:hover { background: #ffe08a; }
+  #game { display: block; width: 1280px; height: 640px; cursor: crosshair; }
+  #foot { padding: 8px 12px; font-size: 13px; color: #7fa3bd; }
+  #foot kbd { background: #12324a; border-radius: 4px; padding: 1px 6px; color: #ffd166; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="hud">
+    <div id="hud-title">The Midnight Aquarium</div>
+    <div id="hud-chapter">Tank 1 / 12</div>
+    <div id="hud-progress"></div>
+    <div id="hud-counter">Found 0 / 5</div>
+    <div id="hud-score">Score 0</div>
+    <div id="hud-timer">
+      <div id="hud-timer-bar"><div id="hud-timer-fill"></div></div>
+      <div id="hud-timer-text">2:30</div>
+    </div>
+    <button class="hud-btn" id="btn-hint" type="button">Hint 3 (H)</button>
+    <button class="hud-btn" id="btn-lens" type="button">Lens</button>
+    <button class="hud-btn" id="btn-sound" type="button">Sound On</button>
+    <button class="hud-btn" id="btn-pause" type="button">Pause</button>
+  </div>
+  <canvas id="game" width="1280" height="640"></canvas>
+  <div id="foot">Click a difference on either panel to ring it in gold. Wrong clicks cost 5 seconds. <kbd>M</kbd> magnifier &nbsp;<kbd>H</kbd> hint &nbsp;<kbd>R</kbd> restart tank &nbsp;<kbd>Esc</kbd> pause &nbsp; Arrow keys move the crosshair, <kbd>Enter</kbd> confirms.</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
